@@ -1,0 +1,73 @@
+from PyQt6.QtWidgets import (
+    QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QComboBox, QSpinBox, QDoubleSpinBox, QCheckBox, QGroupBox
+)
+
+class ControlPanel(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        lay = QVBoxLayout(self)
+
+        g_size = QGroupBox("Розмір")
+        size_row = QHBoxLayout()
+        self.rows = QSpinBox(); self.rows.setRange(1, 48); self.rows.setValue(20)
+        self.cols = QSpinBox(); self.cols.setRange(1, 48); self.cols.setValue(20)
+        size_row.addWidget(QLabel("Rows")); size_row.addWidget(self.rows)
+        size_row.addWidget(QLabel("Cols")); size_row.addWidget(self.cols)
+        g_size.setLayout(size_row); lay.addWidget(g_size)
+
+        g_gen = QGroupBox("Генерація/Очистка")
+        gen_row = QHBoxLayout()
+        self.density = QDoubleSpinBox(); self.density.setRange(0.0, 0.9); self.density.setSingleStep(0.05); self.density.setValue(0.2)
+        self.seed = QSpinBox(); self.seed.setRange(0, 10_000); self.seed.setValue(42)
+        self.btn_generate = QPushButton("Generate")
+        self.btn_clear = QPushButton("Clear")
+        gen_row.addWidget(QLabel("Obstacle density")); gen_row.addWidget(self.density)
+        gen_row.addWidget(QLabel("Seed")); gen_row.addWidget(self.seed)
+        gen_row.addWidget(self.btn_generate); gen_row.addWidget(self.btn_clear)
+        g_gen.setLayout(gen_row); lay.addWidget(g_gen)
+
+        g_algo = QGroupBox("Алгоритм")
+        algo_row = QHBoxLayout()
+        self.algo = QComboBox(); self.algo.addItems(["BFS","BiBFS"])
+        self.policy = QComboBox(); self.policy.addItems(["ORTHO_4","DIAG_4","FULL_8"])
+        self.allow_corner_cut = QCheckBox("Allow diagonal corner cut"); self.allow_corner_cut.setChecked(True)
+        self.show_numbers = QCheckBox("Show wave numbers"); self.show_numbers.setChecked(True)
+        self.heatmap_mode = QCheckBox("Heatmap colors"); self.heatmap_mode.setChecked(True)
+        algo_row.addWidget(QLabel("Algorithm")); algo_row.addWidget(self.algo)
+        algo_row.addWidget(QLabel("Neighbors")); algo_row.addWidget(self.policy)
+        algo_row.addWidget(self.allow_corner_cut)
+        algo_row.addWidget(self.show_numbers)
+        algo_row.addWidget(self.heatmap_mode)
+        g_algo.setLayout(algo_row); lay.addWidget(g_algo)
+
+        g_run = QGroupBox("Керування пошуком/анімацією")
+        run_col = QVBoxLayout()
+        row1 = QHBoxLayout()
+        self.btn_run = QPushButton("Run")
+        self.btn_pause = QPushButton("Pause")
+        self.btn_step = QPushButton("Step")
+        self.btn_reset_anim = QPushButton("Reset animation")
+        row1.addWidget(self.btn_run); row1.addWidget(self.btn_pause); row1.addWidget(self.btn_step); row1.addWidget(self.btn_reset_anim)
+        row2 = QHBoxLayout()
+        self.delay_ms = QSpinBox(); self.delay_ms.setRange(10, 2000); self.delay_ms.setSingleStep(10); self.delay_ms.setValue(100)
+        row2.addWidget(QLabel("Delay (ms)")); row2.addWidget(self.delay_ms)
+        run_col.addLayout(row1); run_col.addLayout(row2)
+        g_run.setLayout(run_col); lay.addWidget(g_run)
+
+        g_io = QGroupBox("Файли")
+        io_row = QHBoxLayout()
+        self.btn_export = QPushButton("Export CSV")
+        self.btn_load = QPushButton("Load CSV")
+        self.btn_save = QPushButton("Save CSV")
+        io_row.addWidget(self.btn_export); io_row.addWidget(self.btn_load); io_row.addWidget(self.btn_save)
+        g_io.setLayout(io_row); lay.addWidget(g_io)
+
+        g_exp = QGroupBox("Досліди")
+        exp_row = QHBoxLayout()
+        self.btn_toggle_exp = QPushButton("❯ Experiments")
+        exp_row.addWidget(self.btn_toggle_exp)
+        g_exp.setLayout(exp_row); lay.addWidget(g_exp)
+
+        lay.addStretch(1)
+        self.setLayout(lay)

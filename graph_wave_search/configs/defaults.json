@@ -1,0 +1,9 @@
+{
+  "rows": 20,
+  "cols": 20,
+  "density": 0.20,
+  "seed": 42,
+  "algo": "BFS",
+  "policy": "ORTHO_4",
+  "allow_corner_cut": true
+}

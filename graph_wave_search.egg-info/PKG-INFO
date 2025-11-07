@@ -1,0 +1,39 @@
+Metadata-Version: 2.4
+Name: graph-wave-search
+Version: 0.1.0
+Summary: Wave (BFS) and bidirectional BFS on grid graphs with PyQt6 visualization
+Author: Bohdan Popyk
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24
+Requires-Dist: PyQt6>=6.5
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: mypy>=1.4; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+
+# graph-wave-search
+
+Візуалізація хвильового пошуку (BFS) та двонаправленого BFS на решітчастих графах (лабіринт).
+
+## Запуск
+```bash
+pip install -e .
+python -m graph_wave_search
+```
+
+## Можливості
+
+* Матриця-лабіринт: -1 = стіна, 0 = прохід.
+
+* Алгоритми: BFS (однонаправлений), BiBFS (двонаправлений).
+
+* Оператори переходу: 4-сусідство, діагоналі, 8-сусідство.
+
+* GUI (PyQt6): інтерактивне редагування, візуалізація фронтів, шлях, метрики (довжина, розкриття, час).
+
+* Експорт результатів у CSV; збереження/завантаження матриці.
+
+### `LICENSE`
+```text
+MIT License
